@@ -26,7 +26,7 @@ public class ServerEventListener {
     public void onBlockBreak(BlockEvent.BreakEvent event) {
         if (!event.isCanceled() && event.block == Blocks.stone) {
             if (random.nextFloat() * 100 <= 0.01f) {
-                FMLServerScheduler.getInstance().add(() -> InventoryUtils.giveOrDropitems(event.getPlayer(), new ItemStack(ItemsRegister.LEGENDARYSTONE_FORTUNE)));
+                ItemUtils.spawnItemInWorld(event.world, event.x, event.y, event.z, new ItemStack(ItemsRegister.LEGENDARYSTONE_FORTUNE));
             }
         }
     }
