@@ -7,7 +7,7 @@ import org.objectweb.asm.tree.*;
 
 import java.util.Locale;
 
-import static org.objectweb.asm.Opcodes.*;
+import static org.objectweb.asm.Opcodes.INVOKESTATIC;
 
 public class OperatingSystemArchModelPatch extends BasePatch {
 
@@ -44,7 +44,8 @@ public class OperatingSystemArchModelPatch extends BasePatch {
                 MethodInsnNode call = (MethodInsnNode) insn;
                 if (call.getOpcode() == INVOKESTATIC && call.owner.equals("java/lang/System") && call.name.equals("getProperty")) {
                     AbstractInsnNode prev = call.getPrevious();
-                    while (prev instanceof LabelNode || prev instanceof LineNumberNode || prev instanceof FrameNode) prev = prev.getPrevious();
+                    while (prev instanceof LabelNode || prev instanceof LineNumberNode || prev instanceof FrameNode)
+                        prev = prev.getPrevious();
                     if (prev instanceof LdcInsnNode && "sun.arch.data.model".equals(((LdcInsnNode) prev).cst)) {
                         method.instructions.set(call, new MethodInsnNode(INVOKESTATIC, SELF_INTERNAL, "archDataModel", "(Ljava/lang/String;)Ljava/lang/String;", false));
                         patched = true;

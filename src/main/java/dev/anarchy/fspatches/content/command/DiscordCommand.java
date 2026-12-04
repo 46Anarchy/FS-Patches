@@ -13,7 +13,8 @@ import net.minecraft.util.ChatComponentText;
         permission = "46.command.discord"
 )
 public class DiscordCommand {
-    public DiscordCommand() {}
+    public DiscordCommand() {
+    }
 
     @SubCommand(
             command = "discord",

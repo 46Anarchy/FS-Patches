@@ -25,9 +25,13 @@ public class UpdaterScreen extends GuiScreen {
     private Thread downloadThread;
     private ISound currentMusic;
 
-    /** Ticks between keepalive work (the old code did reflection + sound retry every tick). */
+    /**
+     * Ticks between keepalive work (the old code did reflection + sound retry every tick).
+     */
     private int keepAliveTicks;
-    /** Cached MusicTicker reflection; resolved once instead of per tick. */
+    /**
+     * Cached MusicTicker reflection; resolved once instead of per tick.
+     */
     private static Field musicTickerField;
     private static Field musicTickerTimeField;
     private static boolean musicTickerResolved;
@@ -121,7 +125,8 @@ public class UpdaterScreen extends GuiScreen {
                     musicTickerTimeField.setInt(ticker, Integer.MAX_VALUE);
                 }
             }
-        } catch (Exception ignored) {}
+        } catch (Exception ignored) {
+        }
     }
 
     @Override
@@ -183,10 +188,10 @@ public class UpdaterScreen extends GuiScreen {
 
         Tessellator tess = Tessellator.instance;
         tess.startDrawingQuads();
-        tess.addVertexWithUV(drawX,         drawY + drawH, 0, 0, 1);
+        tess.addVertexWithUV(drawX, drawY + drawH, 0, 0, 1);
         tess.addVertexWithUV(drawX + drawW, drawY + drawH, 0, 1, 1);
-        tess.addVertexWithUV(drawX + drawW, drawY,         0, 1, 0);
-        tess.addVertexWithUV(drawX,         drawY,         0, 0, 0);
+        tess.addVertexWithUV(drawX + drawW, drawY, 0, 1, 0);
+        tess.addVertexWithUV(drawX, drawY, 0, 0, 0);
         tess.draw();
 
         Gui.drawRect(0, 0, this.width, this.height, 0xCC111111);
@@ -289,5 +294,6 @@ public class UpdaterScreen extends GuiScreen {
     }
 
     @Override
-    protected void keyTyped(char typedChar, int keyCode) {}
+    protected void keyTyped(char typedChar, int keyCode) {
+    }
 }

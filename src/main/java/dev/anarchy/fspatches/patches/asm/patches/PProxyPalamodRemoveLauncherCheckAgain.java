@@ -26,7 +26,7 @@ public class PProxyPalamodRemoveLauncherCheckAgain extends BasePatch {
 
                 for (AbstractInsnNode insn = insns.getFirst(); insn != null; insn = insn.getNext()) {
                     if (insn.getOpcode() == Opcodes.IF_ACMPEQ) {
-                        insns.set(insn, new JumpInsnNode(Opcodes.IF_ACMPNE, ((JumpInsnNode)insn).label));
+                        insns.set(insn, new JumpInsnNode(Opcodes.IF_ACMPNE, ((JumpInsnNode) insn).label));
                     }
 
                 }

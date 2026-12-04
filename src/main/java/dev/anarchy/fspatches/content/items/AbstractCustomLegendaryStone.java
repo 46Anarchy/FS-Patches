@@ -1,5 +1,6 @@
 package dev.anarchy.fspatches.content.items;
 
+import dev.anarchy.fspatches.registering.ICraftable;
 import fr.paladium.palaforgeutils.lib.task.DurationConverter;
 import fr.paladium.palamod.PalaMod;
 import fr.paladium.palamod.common.Registry;
@@ -20,7 +21,7 @@ import net.minecraft.world.World;
 
 import java.util.concurrent.TimeUnit;
 
-public abstract class AbstractCustomLegendaryStone extends LegendaryStone {
+public abstract class AbstractCustomLegendaryStone extends LegendaryStone implements ICraftable {
 
     @Getter
     private String name;
@@ -46,7 +47,7 @@ public abstract class AbstractCustomLegendaryStone extends LegendaryStone {
         if (!response.has(value)) {
             return cooldownTime;
         } else {
-            long minutes = (long)((double)60.0F * value);
+            long minutes = (long) ((double) 60.0F * value);
             return minutes <= 0L ? cooldownTime : cooldownTime - TimeUnit.MINUTES.toMillis(minutes);
         }
     }
@@ -90,14 +91,18 @@ public abstract class AbstractCustomLegendaryStone extends LegendaryStone {
                 itemStack = onLGPop(itemStack, world, entityPlayer);
 
                 // used exclusively for the new random stone so that it create proper particles for the stone it gives
-                Effect effect = itemStack.getItem() instanceof LegendaryStone ? ((LegendaryStone)itemStack.getItem()).getEffect() : getEffect();
+                Effect effect = itemStack.getItem() instanceof LegendaryStone ? ((LegendaryStone) itemStack.getItem()).getEffect() : getEffect();
                 PalaMod.getNetwork().sendTo(new PacketLegendaryEffect(effect.getRed(), effect.getGreen(), effect.getBlue(), effect), (EntityPlayerMP) entityPlayer);
 
                 // are we sure the paladium way is efficient ?
                 // or is it a decompilation artifact ?
                 NBTTagCompound nbtTagCompound = itemStack.getTagCompound();
-                nbtTagCompound.removeTag(lastUseKey);
-                nbtTagCompound.setLong(lastUseKey, System.currentTimeMillis());
+                if (!nbtTagCompound.getBoolean("BYPASS_COOLDOWN")) {
+                    nbtTagCompound.removeTag(lastUseKey);
+                    nbtTagCompound.setLong(lastUseKey, System.currentTimeMillis());
+                } else {
+                    nbtTagCompound.removeTag("BYPASS_COOLDOWN");
+                }
                 itemStack.setTagCompound(nbtTagCompound);
             }
         }

@@ -32,7 +32,7 @@ public class TutorialPlayerPatch extends BasePatch {
                 method.instructions.add(insn);
             }
         }
-        ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS |  ClassWriter.COMPUTE_FRAMES);
+        ClassWriter writer = new ClassWriter(ClassWriter.COMPUTE_MAXS | ClassWriter.COMPUTE_FRAMES);
         node.accept(writer);
         return writer.toByteArray();
     }

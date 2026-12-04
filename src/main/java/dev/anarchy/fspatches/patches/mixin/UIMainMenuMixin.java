@@ -124,7 +124,7 @@ public class UIMainMenuMixin {
                         mnode.setText("DISCORD");
                         mnode.setCallback((n) -> GuiUtils.openBrowser("https://discord.46anarchy.fr"));
                     } else {
-                        self.addNode((new MainMenuSelectionNode((double)self.width(7.08F), (double)self.height(58.739998F), (double)self.width(16.0F), (double)self.height(7.0F), "discord", NEWS_BACKGROUND_TEXTURE, 150, false)).setCallback((n) -> GuiUtils.openBrowser("https://discord.46anarchy.fr")));
+                        self.addNode((new MainMenuSelectionNode((double) self.width(7.08F), (double) self.height(58.739998F), (double) self.width(16.0F), (double) self.height(7.0F), "discord", NEWS_BACKGROUND_TEXTURE, 150, false)).setCallback((n) -> GuiUtils.openBrowser("https://discord.46anarchy.fr")));
                     }
 
                     if (text.equalsIgnoreCase("BOUTIQUE") && isReplayModPresent) {
@@ -165,7 +165,7 @@ public class UIMainMenuMixin {
         });
 
 
-        if (Minecraft.getMinecraft().getSession().getUsername().equalsIgnoreCase("AdminAbuseGaming") || Minecraft.getMinecraft().getSession().getUsername().equalsIgnoreCase("Anakoni") ) {
+        if (Minecraft.getMinecraft().getSession().getUsername().equalsIgnoreCase("AdminAbuseGaming") || Minecraft.getMinecraft().getSession().getUsername().equalsIgnoreCase("Anakoni")) {
             MainMenuSelectionNode debugNode = new MainMenuSelectionNode
                     ((double) self.width(0), (double) self.height(0),
                             (double) self.width(16.0F), (double) self.height(13.8F),

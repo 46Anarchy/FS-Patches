@@ -22,8 +22,8 @@ public class ExtendedAchievementPlayerDataPatch extends BasePatch {
         for (MethodNode method : classNode.methods) {
             if (!method.name.equals("incrementStats")) continue;
 
-            LabelNode tryStart   = new LabelNode();
-            LabelNode tryEnd     = new LabelNode();
+            LabelNode tryStart = new LabelNode();
+            LabelNode tryEnd = new LabelNode();
             LabelNode catchStart = new LabelNode();
 
             method.instructions.insert(tryStart);
