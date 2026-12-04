@@ -61,7 +61,7 @@ public abstract class AbstractCustomLuckyBlock extends Block {
     @Override
     public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase entity, ItemStack stack) {
         /* TODO REMOVE THIS, THIS IS UPSTREAM CODE */
-        TileEntityLuckyBlock te = (TileEntityLuckyBlock)world.getTileEntity(x, y, z);
+        TileEntityLuckyBlock te = (TileEntityLuckyBlock) world.getTileEntity(x, y, z);
         if (te != null) {
             // ok so this write data into the tile entity data...
             // EXCEPT IT DOES NOT HAVE ANY ?!

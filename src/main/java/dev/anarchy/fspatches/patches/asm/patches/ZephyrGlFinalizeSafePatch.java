@@ -4,12 +4,16 @@ import dev.anarchy.fspatches.patches.asm.BasePatch;
 import net.minecraft.client.renderer.texture.TextureUtil;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassWriter;
-import org.objectweb.asm.tree.*;
+import org.objectweb.asm.tree.AbstractInsnNode;
+import org.objectweb.asm.tree.ClassNode;
+import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.MethodNode;
 
 import java.util.Queue;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
-import static org.objectweb.asm.Opcodes.*;
+import static org.objectweb.asm.Opcodes.INVOKESTATIC;
+import static org.objectweb.asm.Opcodes.INVOKEVIRTUAL;
 
 /**
  * ZephyrUI supprime ses textures et framebuffers depuis des {@code finalize()},
@@ -53,7 +57,9 @@ public class ZephyrGlFinalizeSafePatch extends BasePatch {
     private static final String TEXTURE_UTIL =
             "net/minecraft/client/renderer/texture/TextureUtil";
 
-    /** Borne des files : au-delà on abandonne la suppression (jamais d'OOM). */
+    /**
+     * Borne des files : au-delà on abandonne la suppression (jamais d'OOM).
+     */
     private static final int CAP = 8192;
 
     private static final Queue<Object> PENDING_CLEAR = new ConcurrentLinkedQueue<Object>();
@@ -63,7 +69,9 @@ public class ZephyrGlFinalizeSafePatch extends BasePatch {
     private static boolean loggedSkip;
     private static boolean loggedError;
 
-    /** Remplace {@code ResourceData.clear()} dans {@code finalize()}. */
+    /**
+     * Remplace {@code ResourceData.clear()} dans {@code finalize()}.
+     */
     public static void deferClear(fr.paladium.zephyrui.lib.resource.dto.ResourceData data) {
         if (data == null) {
             return;
@@ -83,7 +91,9 @@ public class ZephyrGlFinalizeSafePatch extends BasePatch {
         PENDING_CLEAR.add(data);
     }
 
-    /** Remplace {@code FrameBuffer.delete()} dans {@code finalize()}. */
+    /**
+     * Remplace {@code FrameBuffer.delete()} dans {@code finalize()}.
+     */
     public static void deferDelete(fr.paladium.zephyrui.lib.opengl.framebuffer.FrameBuffer framebuffer) {
         if (framebuffer == null) {
             return;
@@ -103,7 +113,9 @@ public class ZephyrGlFinalizeSafePatch extends BasePatch {
         PENDING_DELETE.add(framebuffer);
     }
 
-    /** Remplace {@code TextureUtil.deleteTexture(int)} dans {@code finalize()}. */
+    /**
+     * Remplace {@code TextureUtil.deleteTexture(int)} dans {@code finalize()}.
+     */
     public static void deferTextureDelete(int textureId) {
         if (textureId == -1) {
             return;

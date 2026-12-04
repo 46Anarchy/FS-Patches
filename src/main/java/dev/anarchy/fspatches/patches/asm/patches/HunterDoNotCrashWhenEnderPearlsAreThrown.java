@@ -15,7 +15,8 @@ public class HunterDoNotCrashWhenEnderPearlsAreThrown extends BasePatch {
     @Override
     public byte[] transform(String name, String transformedName, byte[] basicClass) {
         if (basicClass == null) return null;
-        if (!transformedName.equalsIgnoreCase("fr.paladium.palamod.modules.hunter.events.EventsManagerServer")) return basicClass;
+        if (!transformedName.equalsIgnoreCase("fr.paladium.palamod.modules.hunter.events.EventsManagerServer"))
+            return basicClass;
 
         ClassNode node = new ClassNode();
         new ClassReader(basicClass).accept(node, 0);

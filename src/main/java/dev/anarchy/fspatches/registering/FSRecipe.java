@@ -8,9 +8,9 @@ import java.util.List;
 // Minecraft's crafting system is dumb as fuck.
 public class FSRecipe {
     public ItemStack[][] recipe = {
-        {null, null, null},
-        {null, null, null},
-        {null, null, null},
+            {null, null, null},
+            {null, null, null},
+            {null, null, null},
     };
 
     public FSRecipe setRecipe(ItemStack[][] newRecipe) {

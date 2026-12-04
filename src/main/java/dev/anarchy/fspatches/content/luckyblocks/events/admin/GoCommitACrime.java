@@ -14,8 +14,7 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 
 @EventRegister({AdminAbuseLuckyBlock.class})
-public class GoCommitACrime extends ALuckyEvent
-{
+public class GoCommitACrime extends ALuckyEvent {
     @Override
     public void perform(EntityPlayerMP player, int x, int y, int z) {
         ItemStack item = new ItemStack(ItemsRegister.BUTCHER_KNIFE);

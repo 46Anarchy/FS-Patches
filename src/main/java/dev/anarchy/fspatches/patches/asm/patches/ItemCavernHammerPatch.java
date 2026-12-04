@@ -29,12 +29,12 @@ public class ItemCavernHammerPatch extends BasePatch {
                 if (!fin.owner.equals("fr/paladium/ServerType") || !fin.name.equals("MINAGE")) continue;
 
                 AbstractInsnNode getServerType = prevReal(prev.getPrevious());
-                AbstractInsnNode getConfig     = getServerType != null ? prevReal(getServerType.getPrevious()) : null;
-                AbstractInsnNode getInstance   = getConfig     != null ? prevReal(getConfig.getPrevious())     : null;
+                AbstractInsnNode getConfig = getServerType != null ? prevReal(getServerType.getPrevious()) : null;
+                AbstractInsnNode getInstance = getConfig != null ? prevReal(getConfig.getPrevious()) : null;
 
-                if (getInstance  != null) method.instructions.set(getInstance,  new InsnNode(Opcodes.NOP));
-                if (getConfig    != null) method.instructions.set(getConfig,     new InsnNode(Opcodes.NOP));
-                if (getServerType!= null) method.instructions.set(getServerType, new InsnNode(Opcodes.NOP));
+                if (getInstance != null) method.instructions.set(getInstance, new InsnNode(Opcodes.NOP));
+                if (getConfig != null) method.instructions.set(getConfig, new InsnNode(Opcodes.NOP));
+                if (getServerType != null) method.instructions.set(getServerType, new InsnNode(Opcodes.NOP));
                 method.instructions.set(prev, new InsnNode(Opcodes.NOP));
 
                 LabelNode target = ((JumpInsnNode) insn).label;

@@ -15,7 +15,8 @@ public class PalaVoiceChatEntityListenerDisableVoiceChat extends BasePatch {
     @Override
     public byte[] transform(String name, String transformedName, byte[] basicClass) {
         if (basicClass == null) return null;
-        if (!transformedName.equalsIgnoreCase("fr.paladium.palavoicechat.client.listener.PalaVoiceChatEntityListener")) return basicClass;
+        if (!transformedName.equalsIgnoreCase("fr.paladium.palavoicechat.client.listener.PalaVoiceChatEntityListener"))
+            return basicClass;
 
         ClassNode node = new ClassNode();
         new ClassReader(basicClass).accept(node, 0);

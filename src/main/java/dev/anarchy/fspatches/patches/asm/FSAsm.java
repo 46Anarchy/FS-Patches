@@ -4,7 +4,9 @@ import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 import dev.anarchy.fspatches.updater.CDNSTATUS;
 import dev.anarchy.fspatches.updater.FileIntegrity;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 // Sometime, just sometime, mixins aren't enough
 // and that's when things get REALLY ugly even for Java standards
@@ -16,12 +18,12 @@ public class FSAsm implements IFMLLoadingPlugin {
 
     @Override
     public void injectData(Map<String, Object> data) {
-		try {
-        	if (status == CDNSTATUS.NOTHING_YET)
-            	status = FileIntegrity.areFilesPresent();
-		} catch (Throwable t) {
-			// Best-effort CDN probe; a missing class here must never abort the launch.
-		}
+        try {
+            if (status == CDNSTATUS.NOTHING_YET)
+                status = FileIntegrity.areFilesPresent();
+        } catch (Throwable t) {
+            // Best-effort CDN probe; a missing class here must never abort the launch.
+        }
     }
 
     @Override
@@ -41,8 +43,8 @@ I'm sorry system, you have outlived your utility o7
                 }
             });
         return patches.toArray(new String[0]);*/
-        return new String[] {
-            "dev.anarchy.fspatches.patches.asm.PatchDispatcher"
+        return new String[]{
+                "dev.anarchy.fspatches.patches.asm.PatchDispatcher"
         };
     }
 

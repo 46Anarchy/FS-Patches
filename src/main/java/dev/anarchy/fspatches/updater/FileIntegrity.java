@@ -149,7 +149,7 @@ public class FileIntegrity {
             FileReader reader = new FileReader(manifestFile);
             int read = 0;
             StringBuilder str = new StringBuilder();
-            while(read != -1) {
+            while (read != -1) {
                 char[] buffer = new char[1];
                 read = reader.read(buffer);
                 str.append(buffer[0]);
@@ -218,7 +218,7 @@ public class FileIntegrity {
             FileReader reader = new FileReader(manifestFile);
             int read = 0;
             StringBuilder str = new StringBuilder();
-            while(read != -1) {
+            while (read != -1) {
                 char[] buffer = new char[1];
                 read = reader.read(buffer);
                 str.append(buffer[0]);
@@ -364,7 +364,8 @@ public class FileIntegrity {
                     tmp.delete();
                 try {
                     Thread.sleep(1000L * attempt);
-                } catch (InterruptedException ignored) {}
+                } catch (InterruptedException ignored) {
+                }
             }
         }
 
@@ -412,9 +413,17 @@ public class FileIntegrity {
         return new ArrayList<>(ACTIVE_DOWNLOADS.values());
     }
 
-    public static int getDownloadedFileCount() { return COMPLETED_DOWNLOADS.size(); }
-    public static int getDownloadingFileCount() { return ACTIVE_DOWNLOADS.size(); }
-    public static int getRemainingFileCount()   { return TOTAL_FILES - getDownloadedFileCount() - getDownloadingFileCount(); }
+    public static int getDownloadedFileCount() {
+        return COMPLETED_DOWNLOADS.size();
+    }
+
+    public static int getDownloadingFileCount() {
+        return ACTIVE_DOWNLOADS.size();
+    }
+
+    public static int getRemainingFileCount() {
+        return TOTAL_FILES - getDownloadedFileCount() - getDownloadingFileCount();
+    }
 
     @Getter
     static class DownloadProgress {

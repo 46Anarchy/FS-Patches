@@ -30,21 +30,18 @@ public class ItemUtils {
         return stack;
     }
 
-    public static ItemStack addEnchantment(ItemStack stack, Enchantment enchant, int lvl)
-    {
-        if (!stack.hasTagCompound())
-        {
+    public static ItemStack addEnchantment(ItemStack stack, Enchantment enchant, int lvl) {
+        if (!stack.hasTagCompound()) {
             stack.setTagCompound(new NBTTagCompound());
         }
 
-        if (!stack.getTagCompound().hasKey("ench", 9))
-        {
+        if (!stack.getTagCompound().hasKey("ench", 9)) {
             stack.getTagCompound().setTag("ench", new NBTTagList());
         }
 
         NBTTagList nbttaglist = stack.stackTagCompound.getTagList("ench", 10);
         NBTTagCompound nbttagcompound = new NBTTagCompound();
-        nbttagcompound.setShort("id", (short)enchant.effectId);
+        nbttagcompound.setShort("id", (short) enchant.effectId);
         nbttagcompound.setInteger("lvl", lvl);
         nbttaglist.appendTag(nbttagcompound);
         return stack;

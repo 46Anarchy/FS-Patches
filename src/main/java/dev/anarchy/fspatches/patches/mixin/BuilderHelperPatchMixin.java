@@ -23,8 +23,7 @@ public class BuilderHelperPatchMixin {
     private static int maxZ;
 
     @Inject(method = "<clinit>", at = @At("TAIL"))
-    private static void reduceArea(CallbackInfo ci)
-    {
+    private static void reduceArea(CallbackInfo ci) {
         minX = 0;
         maxX = 0;
         minZ = 0;
