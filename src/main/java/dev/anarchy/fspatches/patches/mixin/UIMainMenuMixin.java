@@ -64,7 +64,7 @@ public class UIMainMenuMixin {
         modifiers.setAccessible(true);
         modifiers.setInt(logo, logo.getModifiers() & ~Modifier.FINAL);
 
-        logo.set(((UIMainMenu) (Object) this), new ResourceLocation("fspatches", "textures/empty.png"));
+        logo.set(((UIMainMenu) (Object) this), new ResourceLocation("fspatches", "textures/widgets/empty.png"));
     }
 
     @Inject(method = "postDraw", at = @At("HEAD"), remap = false)

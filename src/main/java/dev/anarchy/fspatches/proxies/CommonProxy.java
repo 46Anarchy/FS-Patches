@@ -1,13 +1,13 @@
 package dev.anarchy.fspatches.proxies;
 
-import net.minecraftforge.common.MinecraftForge;
+import lombok.SneakyThrows;
 
-public class CommonProxy {
+public abstract class CommonProxy {
     public CommonProxy() {
 
     }
 
+    @SneakyThrows
     public void init() {
-        MinecraftForge.EVENT_BUS.register(this);
     }
 }
