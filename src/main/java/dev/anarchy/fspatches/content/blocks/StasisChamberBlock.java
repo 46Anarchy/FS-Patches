@@ -11,6 +11,7 @@ import fr.paladium.palaforgeutils.lib.scheduler.FMLServerScheduler;
 import fr.paladium.palamod.api.ItemsRegister;
 import glm.vec._3.d.Vec3d;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
@@ -30,8 +31,11 @@ public class StasisChamberBlock extends Block implements ICraftable {
     private final IIcon[] textures = new IIcon[4];
 
     public StasisChamberBlock() {
-        super(Material.iron);
+        super(StasisChamberMaterial.instance);
+        this.setHardness(3.0f);
+        this.setResistance(5.0f);
         this.setBlockName("stasis_chamber_block");
+        this.setHarvestLevel("pickaxe", 0);
         AnnotationScanner.tryRegisterTileEntity(StasisChamberTileEntity.class, "stasis_chamber_tile_entity");
     }
 
@@ -119,6 +123,18 @@ public class StasisChamberBlock extends Block implements ICraftable {
                 {new ItemStack(Items.redstone), new ItemStack(Items.ender_pearl), new ItemStack(Items.redstone)},
                 {new ItemStack(ItemsRegister.PALADIUM_INGOT), new ItemStack(Items.redstone), new ItemStack(ItemsRegister.PALADIUM_INGOT)},
         });
+    }
+
+    public static class StasisChamberMaterial extends Material {
+
+        public static final StasisChamberMaterial instance = new StasisChamberMaterial();
+
+        protected StasisChamberMaterial() {
+            super(MapColor.airColor);
+
+            this.setRequiresTool();
+            this.setImmovableMobility();
+        }
     }
 
     public static class StasisChamberTileEntity extends TileEntity {
