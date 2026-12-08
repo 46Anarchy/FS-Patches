@@ -27,7 +27,8 @@ public class FMLSplashProgressDontChangeColorOfImages extends BasePatch {
                             override.add(new InsnNode(Opcodes.POP));
                             override.add(new LdcInsnNode(0xFFFFFF));
                             method.instructions.insertBefore(inst, override);
-                        } if (mNode.name.equals("glVertex2f")) {
+                        }
+                        if (mNode.name.equals("glVertex2f")) {
                             AbstractInsnNode y = mNode.getPrevious();
                             AbstractInsnNode x = y == null ? null : y.getPrevious();
                             if (x instanceof LdcInsnNode && y instanceof LdcInsnNode) {

@@ -8,3 +8,65 @@ item.bouzelouf.name=Bouzelouf
 tile.admin_abuse_lucky_block.name=Admin Abuse Lucky Block
 
 tile.stasis_chamber_block.name=Stasis Chamber
+
+jobs.miner.name=Miner
+jobs.farmer.name=Farmer
+jobs.hunter.name=Hunter
+jobs.alchemist.name=Alchemist
+
+gui.jobs.home.quest=Today's quests
+gui.jobs.home.bonus.quest=Bonus Quests
+gui.jobs.home.bonus.total=Job Exp Multiplier
+
+gui.jobs.title=Jobs
+gui.jobs.subtitle=Ways to gain Job EXP
+
+gui.jobs.objectives.subtitle=Ways to gain Job EXP
+gui.jobs.objectives.type=Type
+gui.jobs.objectives.action=Action
+gui.jobs.objectives.task=Task
+gui.jobs.objectives.xp=xp
+gui.jobs.objectives.search.placeholder=Search Task
+
+gui.jobs.objective.type=Type
+gui.jobs.objective.task=Task
+gui.jobs.objective.action=Action
+gui.jobs.objective.xp=xp
+gui.jobs.objective.search.placeholder=Search Task
+
+jobs.objective.break=Break
+jobs.objective.reward=Reward
+jobs.objective.rewards=Reward
+jobs.objective.xp=XP
+jobs.objective.craft=Craft
+jobs.objective.extract=Extract
+jobs.objective.dropcauldron=Drop In Cauldron
+jobs.objective.craftcauldron=Craft With Cauldron
+jobs.objective.kill=Kill
+jobs.objective.craftportal=Drop In Portal
+jobs.objective.smelt=Smelt
+jobs.objective.cobblebreaker=Put In CobbleBreaker
+jobs.objective.crusher=Put In Crusher
+jobs.objective.fish=Fish
+
+gui.jobs.job.help=Help
+gui.jobs.job.level=Level
+gui.jobs.job.rewards=Reward
+gui.jobs.job.rewards.level=Level
+gui.jobs.job.rewards.usage=Usage
+gui.jobs.job.rewards.craft=Recipe
+gui.jobs.job.reward=Reward
+gui.jobs.rewards.search.placeholder=Search Rewards
+gui.jobs.job.craft=Recipe
+gui.jobs.job.usage=Usage
+
+gui.jobs.level=Level
+gui.jobs.rewards=Reward
+gui.jobs.rewards.rewards=Reward
+gui.jobs.rewards.reward=Reward
+gui.jobs.rewards.level=Level
+gui.jobs.rewards.usage=Usage
+gui.jobs.rewards.craft=Recipe
+gui.jobs.reward=Reward
+gui.jobs.craft=Recipe
+gui.jobs.usage=Usage
