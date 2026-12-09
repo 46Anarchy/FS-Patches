@@ -1,11 +1,12 @@
 package dev.anarchy.fspatches.content.items.food;
 
-import dev.anarchy.fspatches.proxies.ServerProxy;
 import dev.anarchy.fspatches.registering.annotation.RegisterItem;
+import fr.paladium.palamod.util.DurationConverter;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.ChatComponentText;
 import net.minecraft.world.World;
 
 import java.util.Random;
@@ -16,7 +17,7 @@ public class BouzeloufFood extends ItemFood {
     private static final Random rng = new Random();
 
     public BouzeloufFood() {
-        super(10, 6.0f, false);
+        super(5, 6.0f, false);
         this.setUnlocalizedName("bouzelouf");
         this.setTextureName("fspatches:bouzelouf");
         this.setCreativeTab(CreativeTabs.tabFood);
@@ -26,24 +27,17 @@ public class BouzeloufFood extends ItemFood {
         super.onFoodEaten(stack, world, player);
 
         if (!world.isRemote) {
-            int ticks = (int) (rng.nextFloat() * 300) * 20;
-            ticks = Math.max(60 * 20, ticks); // <-- at least one minute of cooldown
+            int ticks = (int) (rng.nextFloat() * 300);
+            ticks = Math.max(60, ticks);
 
-            if (player.getEntityData().getInteger("BOUZELOUF_COOLDOWN") != 0)
+            long time = System.currentTimeMillis() + (ticks * 1000);
+
+            if (player.getEntityData().getLong("BOUZELOUF_COOLDOWN") != 0)
                 return;
 
-            player.getEntityData().setInteger("BOUZELOUF_COOLDOWN", ticks);
+            player.addChatComponentMessage(new ChatComponentText("[FSPatch] votre bouzelouf sera digere dans " + DurationConverter.fromMillisToString(time - System.currentTimeMillis())));
 
-            ServerProxy.FSScheduler.instance.add(() -> {
-                int currentTick = player.getEntityData().getInteger("BOUZELOUF_COOLDOWN");
-                if (--currentTick <= 0) {
-                    // apply all effects
-
-                    return true;
-                }
-                player.getEntityData().setInteger("BOUZELOUF_COOLDOWN", currentTick);
-                return false;
-            });
+            player.getEntityData().setLong("BOUZELOUF_COOLDOWN", time);
         }
     }
 }
