@@ -1,8 +1,8 @@
 package dev.anarchy.fspatches.patches.asm;
 
-import java.lang.reflect.Method;
-
 import net.minecraft.launchwrapper.IClassTransformer;
+
+import java.lang.reflect.Method;
 
 /**
  * Base des patchs ASM.

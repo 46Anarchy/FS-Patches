@@ -1,6 +1,72 @@
 item.stone_KAMIKAZE.name=Legendary Stone du Kamikaze
 item.stone_SPAWN.name=Legendary Stone du Spawm
 item.stone_RANDOM.name=Legendary Stone Aleatoire
+item.stone_BED.name=Legendary Stone du Lit
+
+item.bouzelouf.name=Bouzelouf
+
 tile.admin_abuse_lucky_block.name=LuckyBlock des Admins
 
 tile.stasis_chamber_block.name=Stasis Chamber
+
+jobs.miner.name=Mineur
+jobs.farmer.name=Fermier
+jobs.hunter.name=Chasseur
+jobs.alchemist.name=Alchimiste
+
+gui.jobs.home.quest=Quêtes du jour
+gui.jobs.home.bonus.quest=Quêtes Bonus
+gui.jobs.home.bonus.total=Multiplicateur d'Exp Métier
+
+gui.jobs.title=Métiers
+gui.jobs.subtitle=Gagner de l'EXP Métier
+
+gui.jobs.objectives.subtitle=Gagner de l'EXP Métier
+gui.jobs.objectives.type=Type
+gui.jobs.objectives.action=Action
+gui.jobs.objectives.task=Tâche
+gui.jobs.objectives.xp=xp
+gui.jobs.objectives.search.placeholder=Chercher Tâche
+
+gui.jobs.objective.type=Type
+gui.jobs.objective.task=Tâche
+gui.jobs.objective.action=Action
+gui.jobs.objective.xp=xp
+gui.jobs.objective.search.placeholder=Chercher Tâche
+
+jobs.objective.break=Casser
+jobs.objective.reward=Récompense
+jobs.objective.rewards=Récompense
+jobs.objective.xp=XP
+jobs.objective.craft=Fabriquer
+jobs.objective.extract=Extraire
+jobs.objective.dropcauldron=Jeter Dans Chaudron
+jobs.objective.craftcauldron=Fabriquer Avec Chaudron
+jobs.objective.kill=Tuer
+jobs.objective.craftportal=Jeter Dans Portail
+jobs.objective.smelt=Fondre
+jobs.objective.cobblebreaker=Mettre Dans CobbleBreaker
+jobs.objective.crusher=Mettre Dans Broyeur
+jobs.objective.fish=Pêcher
+
+gui.jobs.job.help=Aide
+gui.jobs.job.level=Niveau
+gui.jobs.job.rewards=Récompense
+gui.jobs.job.rewards.level=Niveau
+gui.jobs.job.rewards.usage=Usage
+gui.jobs.job.rewards.craft=Recette
+gui.jobs.job.reward=Récompense
+gui.jobs.rewards.search.placeholder=Chercher Récompenses
+gui.jobs.job.craft=Recette
+gui.jobs.job.usage=Usage
+
+gui.jobs.level=Niveau
+gui.jobs.rewards=Récompense
+gui.jobs.rewards.rewards=Récompense
+gui.jobs.rewards.reward=Récompense
+gui.jobs.rewards.level=Niveau
+gui.jobs.rewards.usage=Usage
+gui.jobs.rewards.craft=Recette
+gui.jobs.reward=Récompense
+gui.jobs.craft=Recette
+gui.jobs.usage=Usage

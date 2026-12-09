@@ -20,7 +20,7 @@ import java.util.*;
 
 public class AnnotationScanner {
 
-    private static final Map<String, Item>  ITEMS  = new LinkedHashMap<>();
+    private static final Map<String, Item> ITEMS = new LinkedHashMap<>();
     private static final Map<String, Block> BLOCKS = new LinkedHashMap<>();
     private static final Map<String, Class<? extends TileEntity>> TILE_ENTITY = new LinkedHashMap<>();
 
@@ -67,8 +67,10 @@ public class AnnotationScanner {
             GameRegistry.registerItem(item, name);
             ITEMS.put(name, item);
 
-            if (ICraftable.class.isAssignableFrom(clazz))
-                GameRegistry.addRecipe(new ItemStack(item), ((ICraftable)item).getRecipe().toMinecraft());
+            if (ICraftable.class.isAssignableFrom(clazz)) {
+                if (((ICraftable) item).getRecipe() != null)
+                    GameRegistry.addRecipe(new ItemStack(item), ((ICraftable) item).getRecipe().toMinecraft());
+            }
 
             System.out.println("[FSPatches] Item enregistré : " + name);
         } catch (Exception e) {
@@ -84,7 +86,8 @@ public class AnnotationScanner {
             BLOCKS.put(name, block);
 
             if (ICraftable.class.isAssignableFrom(clazz))
-                GameRegistry.addRecipe(new ItemStack(block), ((ICraftable)block).getRecipe().toMinecraft());
+                if (((ICraftable) block).getRecipe() != null)
+                    GameRegistry.addRecipe(new ItemStack(block), ((ICraftable) block).getRecipe().toMinecraft());
 
             System.out.println("[FSPatches] Block enregistré : " + name);
         } catch (Exception e) {
@@ -113,9 +116,19 @@ public class AnnotationScanner {
         return false;
     }
 
-    public static Item  getItem(String name)  { return ITEMS.get(name);  }
-    public static Block getBlock(String name) { return BLOCKS.get(name); }
+    public static Item getItem(String name) {
+        return ITEMS.get(name);
+    }
 
-    public static boolean isItemAvailable(String name)  { return ITEMS.containsKey(name);  }
-    public static boolean isBlockAvailable(String name) { return BLOCKS.containsKey(name); }
+    public static Block getBlock(String name) {
+        return BLOCKS.get(name);
+    }
+
+    public static boolean isItemAvailable(String name) {
+        return ITEMS.containsKey(name);
+    }
+
+    public static boolean isBlockAvailable(String name) {
+        return BLOCKS.containsKey(name);
+    }
 }

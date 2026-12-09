@@ -15,7 +15,8 @@ public class EggHuntStatusDoNotStartTheThread extends BasePatch {
     @Override
     public byte[] transform(String name, String transformedName, byte[] basicClass) {
         if (basicClass == null) return null;
-        if (!transformedName.equalsIgnoreCase("fr.paladium.palamod.modules.egghunt.server.ServerProxy")) return basicClass;
+        if (!transformedName.equalsIgnoreCase("fr.paladium.palamod.modules.egghunt.server.ServerProxy"))
+            return basicClass;
         ClassNode node = new ClassNode();
         new ClassReader(basicClass).accept(node, 0);
         for (MethodNode method : node.methods) {

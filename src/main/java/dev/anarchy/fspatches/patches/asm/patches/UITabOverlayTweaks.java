@@ -25,7 +25,7 @@ public class UITabOverlayTweaks extends BasePatch {
     public static void refreshPlayerList() {
         ModuleTab.getInstance().getPlayers().clear();
 
-        for (GuiPlayerInfo info : (List<GuiPlayerInfo>)Minecraft.getMinecraft().getNetHandler().playerInfoList) {
+        for (GuiPlayerInfo info : (List<GuiPlayerInfo>) Minecraft.getMinecraft().getNetHandler().playerInfoList) {
             ModuleTab.getInstance().getPlayers().add(new TabPlayer(info.name, null));
         }
     }
@@ -66,14 +66,14 @@ public class UITabOverlayTweaks extends BasePatch {
 
                     if (cst instanceof Double && Math.abs((Double) cst - 91.99440000000001) < 0.001) {
                         AbstractInsnNode prev = lnode.getPrevious();
-                        if (prev instanceof LdcInsnNode && Math.abs((Double)((LdcInsnNode) prev).cst - 330.0) < 0.001) {
+                        if (prev instanceof LdcInsnNode && Math.abs((Double) ((LdcInsnNode) prev).cst - 330.0) < 0.001) {
                             lnode.cst = 181.0;
                         }
                     }
 
                     if (cst instanceof Double && Math.abs((Double) cst - 84.45599999999999) < 0.001) {
                         AbstractInsnNode next = lnode.getNext();
-                        if (next instanceof LdcInsnNode && Math.abs((Double)((LdcInsnNode) next).cst - 330.0) < 0.001) {
+                        if (next instanceof LdcInsnNode && Math.abs((Double) ((LdcInsnNode) next).cst - 330.0) < 0.001) {
                             lnode.cst = 44.456;
                         }
                     }

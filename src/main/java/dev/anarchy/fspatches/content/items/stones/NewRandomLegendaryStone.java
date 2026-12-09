@@ -2,6 +2,7 @@ package dev.anarchy.fspatches.content.items.stones;
 
 import dev.anarchy.fspatches.content.items.AbstractCustomLegendaryStone;
 import dev.anarchy.fspatches.registering.AnnotationScanner;
+import dev.anarchy.fspatches.registering.FSRecipe;
 import dev.anarchy.fspatches.registering.annotation.RegisterItem;
 import dev.anarchy.fspatches.registering.annotation.RequiresMod;
 import fr.paladium.palaforgeutils.lib.inventory.InventoryUtils;
@@ -51,7 +52,7 @@ public class NewRandomLegendaryStone extends AbstractCustomLegendaryStone {
             stoneList.add(AnnotationScanner.getItem("legendary_stone_kamikaze_stone"));
 
         Item[] stones = stoneList.toArray(new Item[0]);
-        int effectId = (int)(Math.random() * (stones.length - 1));
+        int effectId = (int) (Math.random() * (stones.length - 1));
 
         ItemStack itemGive = new ItemStack(stones[effectId]);
 
@@ -60,9 +61,13 @@ public class NewRandomLegendaryStone extends AbstractCustomLegendaryStone {
         FMLServerScheduler.getInstance().add(() -> InventoryUtils.giveOrDropitems(entityPlayer, itemGive));
 
         String name = itemGive.getItem() instanceof AbstractCustomLegendaryStone ?
-                ((AbstractCustomLegendaryStone)itemGive.getItem()).getName() : ((LegendaryStone)itemGive.getItem()).getEffect().getDisplayName();
+                ((AbstractCustomLegendaryStone) itemGive.getItem()).getName() : ((LegendaryStone) itemGive.getItem()).getEffect().getDisplayName();
 
         entityPlayer.addChatComponentMessage(new ChatComponentText("§8[§6Paladium§8] §7Tu as reçu un super item, une LegendaryStone de " + name + ", mais à quoi cela sert-il ?"));
         return itemStack;
+    }
+
+    @Override public FSRecipe getRecipe() {
+        return null;
     }
 }

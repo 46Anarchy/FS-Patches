@@ -29,7 +29,7 @@ public class LuckyDump {
 
         if (!(tile instanceof TileEntityLuckyBlock)) {
             ctx.error("Tile is either null or not a luckyblock !");
-            return ;
+            return;
         }
 
         TileEntityLuckyBlock luckyBlock = (TileEntityLuckyBlock) tile;

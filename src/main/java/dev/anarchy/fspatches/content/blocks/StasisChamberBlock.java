@@ -11,6 +11,7 @@ import fr.paladium.palaforgeutils.lib.scheduler.FMLServerScheduler;
 import fr.paladium.palamod.api.ItemsRegister;
 import glm.vec._3.d.Vec3d;
 import net.minecraft.block.Block;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.entity.player.EntityPlayer;
@@ -30,8 +31,11 @@ public class StasisChamberBlock extends Block implements ICraftable {
     private final IIcon[] textures = new IIcon[4];
 
     public StasisChamberBlock() {
-        super(Material.iron);
+        super(StasisChamberMaterial.instance);
+        this.setHardness(3.0f);
+        this.setResistance(5.0f);
         this.setBlockName("stasis_chamber_block");
+        this.setHarvestLevel("pickaxe", 0);
         AnnotationScanner.tryRegisterTileEntity(StasisChamberTileEntity.class, "stasis_chamber_tile_entity");
     }
 
@@ -76,8 +80,8 @@ public class StasisChamberBlock extends Block implements ICraftable {
                 if (tile instanceof StasisChamberTileEntity) {
                     StasisChamberTileEntity entity = (StasisChamberTileEntity) tile;
                     int meta = entity.getBlockMetadata();
-                    if (BukkitUtils.isPlayerOnline(entity.username) && meta == 1) {
-                        BukkitUtils.teleportPlayer(Bukkit.getPlayer(entity.username), new Vec3d(x + 0.5, y + 1, z + 0.5));
+                    if (BukkitUtils.isPlayerOnline(entity.username) && meta == 1 && Bukkit.getPlayer(entity.username).getWorld() == world) {
+                        BukkitUtils.teleportPlayer(Bukkit.getPlayer(entity.username), Bukkit.getWorld(world.getWorldInfo().getWorldName()), new Vec3d(x + 0.5, y + 1, z + 0.5));
                     }
                     entity.username = "";
                     world.setBlockMetadataWithNotify(x, y, z, 0, 3);
@@ -91,6 +95,7 @@ public class StasisChamberBlock extends Block implements ICraftable {
         if (!world.isRemote) {
             TileEntity tile = world.getTileEntity(x, y, z);
 
+
             if (tile instanceof StasisChamberTileEntity) {
                 StasisChamberTileEntity entity = (StasisChamberTileEntity) tile;
 
@@ -100,11 +105,9 @@ public class StasisChamberBlock extends Block implements ICraftable {
                         entity.username = player.getDisplayName();
                         world.setBlockMetadataWithNotify(x, y, z, 1, 3);
                         player.addChatComponentMessage(new ChatComponentText("[FSPatches] Cette chambre est desormais la votre. Activez un signal de redstone dessus pour vous teleporter dessus."));
-                    }
-                    else
+                    } else
                         player.addChatComponentMessage(new ChatComponentText("[FSPatches] Faites click droit sur ce block avec une enderpeal."));
-                }
-                else
+                } else
                     player.addChatComponentMessage(new ChatComponentText("[FSPatches] Cette chambre est utilisée par " + entity.username + "."));
             }
 
@@ -117,9 +120,21 @@ public class StasisChamberBlock extends Block implements ICraftable {
     public FSRecipe getRecipe() {
         return new FSRecipe().setRecipe(new ItemStack[][]{
                 {new ItemStack(ItemsRegister.PALADIUM_INGOT), new ItemStack(Items.redstone), new ItemStack(ItemsRegister.PALADIUM_INGOT)},
-                {new ItemStack(Items.redstone),               new ItemStack(Items.ender_pearl), new ItemStack(Items.redstone)},
+                {new ItemStack(Items.redstone), new ItemStack(Items.ender_pearl), new ItemStack(Items.redstone)},
                 {new ItemStack(ItemsRegister.PALADIUM_INGOT), new ItemStack(Items.redstone), new ItemStack(ItemsRegister.PALADIUM_INGOT)},
         });
+    }
+
+    public static class StasisChamberMaterial extends Material {
+
+        public static final StasisChamberMaterial instance = new StasisChamberMaterial();
+
+        protected StasisChamberMaterial() {
+            super(MapColor.airColor);
+
+            this.setRequiresTool();
+            this.setImmovableMobility();
+        }
     }
 
     public static class StasisChamberTileEntity extends TileEntity {
